@@ -21,7 +21,7 @@
         <div class="hero-stats">
           {{ postCount ?? 0 }} 篇文章 · 已运行 {{ days }} 天
         </div>
-        <!-- 时间进度：今年/今天两条胶囊进度条（挂载后计算避免水合不一致，60 秒走动） -->
+        <!-- 时间进度：今年/今天两条胶囊进度条（挂载后计算避免水合不一致，每秒走动） -->
         <div v-if="timeReady" class="hero-time">
           <div class="ht-row">
             <span class="ht-label">今年 · 第 {{ dayOfYear }}/{{ daysInYear }} 天 · {{ yearPct }}%</span>
@@ -124,7 +124,7 @@ const { data: quote } = await useAsyncData('daily-quote', () =>
   $fetch('/api/daily/quote')
 )
 
-/** 时间进度：挂载后再算，避免 SSR 与客户端水合不一致；每 60 秒走动 */
+/** 时间进度：挂载后再算，避免 SSR 与客户端水合不一致；每秒走动 */
 const timeReady = ref(false)
 const now = ref(new Date())
 let clock: ReturnType<typeof setInterval> | null = null
@@ -148,7 +148,7 @@ onMounted(() => {
   timeReady.value = true
   clock = setInterval(() => {
     now.value = new Date()
-  }, 60000)
+  }, 1000)
   // 系统开了「减少动态效果」就不轮播
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     identityTimer = setInterval(() => {
