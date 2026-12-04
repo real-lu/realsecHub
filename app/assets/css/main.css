@@ -1,0 +1,694 @@
+/* ============================================================
+   冬化 Yohaku 设计契约（结构移植自 Innei/Yohaku design-system）
+   「一种主色，三档中性灰，剩下都是留白。」
+   - 秋→冬映射：暖米白纸 → 雪白纸（冷调 R<G<B）
+   - 深色模式：中性灰重置为纯灰（Yohaku 铁律），
+     冷意只由纸面 --paper 承担
+   - 主色霜蓝 ≤5% 面积：只用于焦点、CTA、品牌标记、引用杠
+   ============================================================ */
+:root {
+  /* —— 纸面（双层结构，实测自 innei.in：根底色 + n-2 半透明叠层） —— */
+  --root-bg: #feffff; /* 根底色：最浅雪白 */
+  /* 页面可见底 = accent 9% 混入根底色（干净浅霜蓝，2026-11-21 用户决策：去装饰层、蓝调纸面） */
+  --bg: color-mix(in srgb, var(--accent) 9%, var(--root-bg));
+  --paper: var(--bg); /* 兼容别名 */
+
+  /* —— 中性色 1-10 · 三档 —— */
+  /* 1-4 表面层（永不承载文字） */
+  --n-1: #f9fafc;
+  --n-2: #f1f3f6;
+  --n-3: #e4e8ed;
+  --n-4: #d2d7de;
+  /* 5-7 分界层（边框/图标/次要文字；n-5 禁做文字色） */
+  --n-5: #a7adb8;
+  --n-6: #7a808b;
+  --n-7: #5d636e;
+  /* 8-10 内容层（正文/标题） */
+  --n-8: #41464f;
+  --n-9: #252a32; /* 默认正文 */
+  --n-10: #15181d; /* 标题 */
+
+  /* —— 主色（霜蓝）+ 语义色（Yohaku 和色） —— */
+  --accent: #4c7fa6;
+  --accent-hover: #3d6a8c;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--root-bg)); /* 浅霜蓝 chip 底（比纸面深半档，避免与新蓝底撞色） */
+  --info: #3d6896;    /* 縹 hanada */
+  --success: #5e9f7e; /* 若竹 wakatake */
+  --warning: #a87a3d; /* 朽葉 kuchiba */
+  --error: #a64953;   /* 蘇芳 suoh */
+
+  /* —— 边框 / 投影（Neo-brutalism：2px 实线边框 + 纯偏移硬投影，ink 双模式翻转） —— */
+  --ink: #15181d; /* 边框与投影唯一用色 */
+  --border: var(--ink);
+  --border-strong: var(--ink);
+  /* 垂直厚影（vivi 流派：半透明 ink 纯偏移、无模糊；小件薄影 / 卡片厚影） */
+  --shadow-whisper: 0 4px 0 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  --shadow-lift: 0 10px 0 0 color-mix(in srgb, var(--ink) 14%, transparent);
+
+  /* —— 字体（Yohaku 三角色，CJK 回退必填） —— */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'Noto Serif SC', 'Noto Serif CJK SC', 'Source Han Serif SC', 'Songti SC',
+    Georgia, 'Times New Roman', serif;
+  --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', 'Fira Code', Consolas, Monaco,
+    'Hannotate SC', monospace;
+
+  /* —— 动效（呼吸式） —— */
+  --dur: 0.2s;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* —— 圆角（Neo-brutalism 近直角：小件 4 / 大区块 8 / 按钮胶囊 999） —— */
+  --radius: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 8px;
+  --radius-pill: 999px;
+
+  /* —— 宽度体系（实测自 innei.in） —— */
+  --w-header: 1280px;  /* 顶栏/页脚 max-w-7xl */
+  --w-main: 1400px;    /* 首页区块/列表页 max-w-[1400px] */
+  --w-article: 1312px; /* 文章容器 calc(80rem+32px) */
+
+  /* —— 兼容别名（旧页面平滑过渡，语义以上方为准） —— */
+  --bg-soft: var(--n-2);
+  --surface: var(--n-1);
+  --panel: var(--n-2);
+  --text: var(--n-9);
+  --text-block: var(--n-7);
+  --text-muted: var(--n-7);
+  --text-faint: var(--n-6);
+  --border-dashed: var(--n-5);
+  --shadow-md: var(--shadow-whisper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 中性灰重置纯灰（Yohaku 深色铁律：低饱和冷色会发灰绿） */
+    --n-1: #141414;
+    --n-2: #242424;
+    --n-3: #404040;
+    --n-4: #5c5c5c;
+    --n-5: #787878;
+    --n-6: #a8a8a8;
+    --n-7: #d0d0d0;
+    --n-8: #e3e3e3;
+    --n-9: #f0f0f0;
+    --n-10: #f8f8f8;
+
+    /* 冬夜冷纸：整套深色唯一的冷调来源（双层结构同浅色） */
+    --root-bg: #14161b;
+    --bg: color-mix(in srgb, var(--accent) 9%, var(--root-bg));
+    --paper: var(--bg);
+    --accent: #8fb8d9;
+    --accent-hover: #b3d0e8;
+    --accent-soft: color-mix(in srgb, var(--accent) 18%, var(--root-bg));
+    --ink: #e8eaee; /* 深色下边框投影翻转为近白 */
+    --shadow-whisper: 0 4px 0 0 color-mix(in srgb, var(--ink) 12%, transparent);
+    --shadow-lift: 0 10px 0 0 color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Yohaku 锚点：14px 基础字号 + 全站微字距 */
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.57;
+  letter-spacing: 0.01em;
+  background: var(--paper);
+  color: var(--n-9);
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ===== 字号 role 体系（Yohaku Geist 式：角色+像素，行高绑定） ===== */
+.t-caption-10 { font-size: 10px; line-height: 1.4; }
+.t-label-12 { font-size: 12px; line-height: 1.5; }
+.t-copy-13 { font-size: 13px; line-height: 1.54; }
+.t-copy-14 { font-size: 14px; line-height: 1.57; }
+.t-copy-15 { font-size: 15px; line-height: 1.6; }
+.t-copy-16 { font-size: 16px; line-height: 1.625; }
+.t-title-20 { font-size: 20px; line-height: 1.4; }
+.t-title-24 { font-size: 24px; line-height: 1.33; }
+.t-title-28 { font-size: 28px; line-height: 1.29; }
+.t-display-36 { font-size: 36px; line-height: 1.22; }
+/* hero 级大标题：粗黑 + 微字距收紧（超大标题的标准处理） */
+.t-display-44 { font-size: 44px; line-height: 1.22; font-weight: 700; letter-spacing: -0.02em; }
+
+/* ===== 滚动渐显（长页叙事呼吸感：进场视口时浮起） ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+.reveal.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ===== 霜粒噪点（纸面质感，透明度压低让位留白） ===== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  body::before { opacity: 0.06; }
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 宽幅容器（innei max-w-[1400px] + 响应式边距） */
+.container-wide {
+  max-width: var(--w-main);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (min-width: 1024px) {
+  .container-wide { padding: 0 48px; }
+}
+@media (min-width: 1280px) {
+  .container-wide { padding: 0 64px; }
+}
+
+/* 文章容器（innei max-w-[calc(80rem+32px)]） */
+.container-article {
+  max-width: var(--w-article);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+@media (min-width: 1024px) {
+  .container-article { padding: 0 48px; }
+}
+
+/* ===== 整站骨架：纵向弹性，内容短的页面（如工具页）页脚贴视口底部，内容长的正常跟随 ===== */
+.site-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+/* flex 子项带 auto 外边距会收缩成内容宽，显式撑满让 max-width + 居中照常生效 */
+.site-root > main {
+  width: 100%;
+}
+.site-footer {
+  margin-top: auto;
+}
+
+/* ===== 导航（vivi meta-bar 语言：ink 实色横条反白字；深浅模式自动翻转） ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
+  transition: box-shadow var(--dur) var(--ease);
+}
+/* 滚动后悬浮影（垂直厚影语言），顶部静止时无影 */
+.site-header.scrolled {
+  box-shadow: 0 6px 0 0 color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.site-header .header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 54px; /* vivi meta-bar 45px 的呼吸档 */
+  max-width: var(--w-header);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.site-header .brand {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--bg); /* ink 底上的"纸面色"前景，深浅模式自动反转 */
+}
+/* 品牌圆点（vivi meta-bar 细节）：accent 点缀，面积计入主色 ≤5% 预算 */
+.site-header .brand::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+.site-header nav {
+  display: flex;
+  gap: 2px;
+}
+.site-header nav a {
+  color: color-mix(in srgb, var(--bg) 78%, transparent);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.site-header nav a:hover {
+  color: var(--bg);
+  background: color-mix(in srgb, var(--bg) 10%, transparent);
+}
+.site-header nav a.router-link-active { color: var(--bg); }
+/* 当前页：手绘波浪下划线（innei 实测结构，mask 上色） */
+.site-header nav a.router-link-active::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 3px;
+  background: var(--accent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 Q 6.5 1 12 4.5 T 23 4.5 T 34 4.5 T 43 4.5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 7' preserveAspectRatio='none'%3E%3Cpath d='M1 4.5 Q 6.5 1 12 4.5 T 23 4.5 T 34 4.5 T 43 4.5' fill='none' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+
+/* 顶栏登录 / 登出入口（与导航项同款 mono 反白字） */
+.site-header .header-login {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--bg) 78%, transparent);
+  padding: 6px 12px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: none;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+.site-header .header-login:hover {
+  color: var(--bg);
+  background: color-mix(in srgb, var(--bg) 10%, transparent);
+}
+
+/* ===== 区块大标题（Neo-brutalism：900 粗黑 + 微字距收紧） ===== */
+.serif-title {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--n-10);
+  margin: 0;
+}
+
+/* ===== 卡片（LEGACY 共存：旧页面沿用；新代码一律用 shadcn <Card>，
+   旧类待旧页面迁移后移除。Neo-brutalism：n-2 面 + 2px 实线边框 + 硬投影） ===== */
+.card {
+  background: var(--n-2);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-whisper);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.card-link:hover {
+  background: var(--n-3);
+}
+
+/* ===== 按钮（LEGACY 共存：旧代码沿用；新代码一律用 shadcn <Button variant>） ===== */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: var(--shadow-whisper);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+.btn:hover:not(:disabled) { background: var(--accent-hover); }
+.btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 0 color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-secondary {
+  background: var(--n-2);
+  color: var(--n-9);
+  border: 2px solid var(--ink);
+}
+.btn-secondary:hover:not(:disabled) { background: var(--n-3); }
+
+/* ===== 表单（LEGACY 共存：旧代码沿用；新代码用 shadcn <Input>/<Textarea>；
+   n-1 面 + 焦点 accent ring 的焦点规范对 shadcn 组件同样生效——经 --ring 映射） ===== */
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid var(--n-5);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--n-1);
+  color: var(--n-9);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.textarea { resize: vertical; min-height: 130px; }
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
+/* ===== 页脚面板：与 .card 同一语言（n-2 面 + 2px 实线边框 + 硬投影） ===== */
+.blueprint-panel {
+  padding: 24px 28px;
+  background: var(--n-2);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-whisper);
+}
+@media (min-width: 1024px) {
+  .blueprint-panel { padding: 24px 32px; }
+}
+
+/* ===== 链接下划线 ===== */
+.link-ul {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s var(--ease);
+}
+.link-ul:hover { background-size: 100% 1px; }
+
+/* ===== 条纹贴纸板（vivi 装饰语言：135° 双色条纹；accent 双档） ===== */
+.stripe-panel {
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 72%, transparent) 0 9px,
+    color-mix(in srgb, var(--accent-hover) 72%, transparent) 9px 18px
+  );
+}
+
+/* ===== eyebrow（角色 label，仅限英文 uppercase） ===== */
+.eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+/* ===== 页面标题（900 粗黑大标：Neo-brutalism 排版语言） ===== */
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.29;
+  letter-spacing: -0.02em;
+  color: var(--n-10);
+  margin: 0 0 6px;
+}
+.page-sub {
+  color: var(--n-7);
+  margin: 0 0 32px;
+}
+
+/* ===== 徽标（LEGACY 共存：旧代码沿用；新代码用 shadcn <Badge variant>） ===== */
+.badge {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 1px 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  color: var(--n-7);
+  white-space: nowrap;
+}
+.badge-ai {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ===== 列表行（innei 结构：标题 + 相对时间） ===== */
+.post-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+.post-row-main {
+  flex: 1;
+  min-width: 0;
+}
+.row-kind {
+  display: block;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--n-6);
+}
+/* 收录标签：accent 软底胶囊，和「原创」的灰字区分开 */
+.kind-import {
+  display: inline-block;
+  width: fit-content;
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* ===== 时间轴列表（innei 实测：左竖轨 + accent 渐变进度 + 编号断线 chip） ===== */
+.timeline {
+  position: relative;
+}
+.tl-rail {
+  position: absolute;
+  left: 18px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+.tl-progress {
+  position: absolute;
+  left: 18px;
+  top: 8px;
+  height: 58%;
+  width: 2px;
+  background: linear-gradient(var(--accent), transparent);
+}
+.tl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.tl-item {
+  position: relative;
+  padding: 16px 0 16px 40px;
+}
+/* 编号 chip：底色取页面底，盖在竖轨上形成“断线” */
+.tl-index {
+  position: absolute;
+  left: 19px;
+  top: 17px;
+  transform: translateX(-50%);
+  background: var(--bg);
+  padding: 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--n-6);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+.tl-index.tl-first {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ===== Markdown 正文（copy-15 阅读档） ===== */
+.prose {
+  max-width: 100%;
+  font-size: calc(15px * var(--fs, 1));
+  line-height: 1.6;
+}
+.prose h1, .prose h2, .prose h3 {
+  line-height: 1.3;
+  margin-top: 1.8em;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--n-10);
+}
+.prose h1 { font-size: 28px; }
+.prose h2 { font-size: 1.5em; }
+.prose h3 { font-size: 1.25em; }
+/* 目录锚点跳转：预留悬浮 header 高度，避免标题被遮 */
+.prose h2, .prose h3 { scroll-margin-top: 84px; }
+.prose pre {
+  background: var(--n-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  font-family: var(--font-mono);
+}
+/* 代码块头部（innei yohaku-code：语言名 + Copy，由 useArticleEnhance 注入 DOM） */
+.code-block {
+  margin: 1.25em 0;
+}
+.code-block pre {
+  margin: 0;
+  border-top: none;
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+}
+.code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 14px;
+  background: var(--n-3);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+.code-block-lang {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--n-6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.code-block-copy {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--n-6);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+.code-block-copy:hover { color: var(--accent); }
+.prose code {
+  font-size: 0.88em;
+  font-family: var(--font-mono);
+}
+.prose :not(pre) > code {
+  background: var(--n-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1px 6px;
+}
+.prose blockquote {
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-whisper);
+  margin-left: 0;
+  padding: 12px 16px;
+  color: var(--n-7);
+  background: var(--n-1);
+}
+.prose img { border-radius: var(--radius); max-width: 100%; }
+.prose hr { border: none; border-top: 2px solid var(--ink); margin: 2.5em 0; }
+.prose a { color: var(--accent); }
+.prose a:hover { color: var(--accent-hover); }
+
+/* ===== 提示词变量占位（{{变量}} 渲染高亮；prompt-md.ts 内联规则产出） ===== */
+/* 双写提升 specificity：压过 .prose :not(pre) > code 的通用 code 样式 */
+.prose code.prompt-var,
+code.prompt-var {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 1px 6px;
+}
+
+/* ===== 进场（呼吸式 rise） ===== */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.55s var(--ease) both; }
+.rise-1 { animation-delay: 0.05s; }
+.rise-2 { animation-delay: 0.12s; }
+/* 再次访问直接呈现，不重复打扰（head 内联脚本负责打标记） */
+html.seen .rise { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; }
+}
+
+/* ===== 全局滚动条隐藏（整站统一；滚轮/触摸板/键盘滚动不受影响） ===== */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* ===== Dialog 退出动画补丁 =====
+   reka 的 Presence 要等 animationend 才移除 DOM；项目未装 tw-animate 库，
+   关闭时无动画可等 → DOM 残留并拦截整页点击。补最小 fade 退出动画（AlertDialog 同理）。 */
+@keyframes dialog-fade-out {
+  to { opacity: 0; }
+}
+[data-slot="dialog-overlay"][data-state="closed"],
+[data-slot="dialog-content"][data-state="closed"],
+[data-slot="alert-dialog-overlay"][data-state="closed"],
+[data-slot="alert-dialog-content"][data-state="closed"] {
+  /* 项目未装 tw-animate 库，reka 的 Presence 等不到动画事件，关闭后 DOM 残留并带内联 pointer-events。
+     直接 display:none 一了百了：不可见、不拦截点击（残留的隐藏 DOM 节点无害）。 */
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="dialog-overlay"][data-state="closed"],
+  [data-slot="dialog-content"][data-state="closed"],
+  [data-slot="alert-dialog-overlay"][data-state="closed"],
+  [data-slot="alert-dialog-content"][data-state="closed"] {
+    animation-duration: 0.01s;
+  }
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--ink);
+  transition: box-shadow var(--dur) var(--ease);
+}

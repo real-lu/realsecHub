@@ -1,0 +1,74 @@
+/* ============================================================
+   Tailwind v4 入口（只引 theme + utilities，跳过 preflight，
+   保证全站既有样式零扰动；颜色语义见下方 shadcn → Yohaku 映射）
+   ============================================================ */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* 显式扫描 app 目录（@source 相对本文件） */
+@source "../../";
+
+/* 动效 keyframes（Dialog/Popover 等进出场） */
+@import "tw-animate-css";
+
+/* ============================================================
+   shadcn 语义色 → Yohaku token 映射（唯一语义桥接层）
+   深色模式无需 .dark class：所有色经 Yohaku 变量中转，
+   prefers-color-scheme 翻转变量即自动适配。
+   注意：--accent / --border / --radius 与 Yohaku 同名，
+   这里不重复定义根变量，@theme inline 直接挂现有 token。
+   ============================================================ */
+:root {
+  --background: var(--bg);
+  --foreground: var(--n-9);
+  --card: var(--n-2);
+  --card-foreground: var(--n-9);
+  --popover: var(--n-1);
+  --popover-foreground: var(--n-9);
+  --primary: var(--accent);
+  --primary-foreground: #ffffff;
+  --secondary: var(--n-2);
+  --secondary-foreground: var(--n-9);
+  --muted: var(--n-2);
+  --muted-foreground: var(--n-7);
+  --destructive: var(--error);
+  --input: var(--n-5);
+  --ring: var(--accent);
+  --chart-1: var(--accent);
+  --chart-2: var(--success);
+  --chart-3: var(--warning);
+  --chart-4: var(--info);
+  --chart-5: var(--n-6);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  /* shadcn 的 accent = 悬停底色语义 → 归一到 n-3（Yohaku 的 --accent 是霜蓝主色，不在此挂） */
+  --color-accent: var(--n-3);
+  --color-accent-foreground: var(--n-9);
+  --color-destructive: var(--destructive);
+  /* 直挂 Yohaku 现有边框与圆角 token */
+  --color-border: var(--border);
+  --color-ink: var(--ink);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius-md);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+  /* Neo-brutalism：shadow-xs/sm 全站覆盖为纯偏移硬投影（ ink 色随深浅模式翻转） */
+  /* 垂直厚影（与 main.css 投影流派一致：半透明 ink 纯偏移） */
+  --shadow-xs: 0 3px 0 0 color-mix(in srgb, var(--ink) 12%, transparent);
+  --shadow-sm: 0 6px 0 0 color-mix(in srgb, var(--ink) 14%, transparent);
+}
