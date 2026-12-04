@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { isPromptKind, updatePrompt, type PromptPatch } from '../../../tools/prompts/db'
 
 /** 薄接口层：编辑提示词（改 content 不动原文留存；originalContent 仅首次整理时补写）。 */

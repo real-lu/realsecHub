@@ -1,4 +1,6 @@
 // 粘贴文本收录（流式）：跳过抓取，直接语言检测 → 翻译 → 落库
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { importFromText } from '../../tools/docs-import/extract'
 import { finishImport, ndjsonStream } from '../../tools/docs-import/stream'
 

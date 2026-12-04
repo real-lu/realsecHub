@@ -3,6 +3,7 @@
  * 连续天数与累计天数由服务端计算（todayDone/streak/total 随列表返回）。
  */
 
+import { ref } from 'vue'
 import { toast } from 'vue-sonner'
 
 /** 习惯（与服务端 db.ts 同构，值不跨端导入）。 */

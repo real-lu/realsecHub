@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { createPrompt, isPromptKind, type PromptInput } from '../../../tools/prompts/db'
 
 /** 薄接口层：新增卡片（originalContent 在录入时就采用整理版的情况下留存原文）。 */

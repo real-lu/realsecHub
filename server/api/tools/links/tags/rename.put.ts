@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { allTags, renameTag } from '../../../../tools/links/db'
 
 /**

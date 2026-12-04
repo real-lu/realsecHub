@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { createGroup } from '../../../../tools/prompts/db'
 
 /** 薄接口层：新建提示词集。 */

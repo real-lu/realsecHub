@@ -1,10 +1,16 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath } from 'node:url'
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
   modules: ['nuxt-security', '@nuxt/content', 'shadcn-nuxt', 'nuxt-auth-utils'],
+  // 关闭自动导入：所有依赖显式 import，打开文件就能看出用了什么。
+  // 约定：Vue 核心 from 'vue'；框架/模块（Nuxt、h3、auth-utils 等）from '#imports'；项目自己的走真实路径。
+  imports: {
+    autoImport: false
+  },
   runtimeConfig: {
     session: {
       // 登录状态保持 90 天
@@ -56,9 +62,10 @@ export default defineNuxtConfig({
       cssMinify: 'esbuild'
     }
   },
-  // shadcn-vue registry 生成的组件以 `import { cn } from 'cn'` 引入工具函数，映射到项目内实现
+  // shadcn-vue registry 生成的组件以 `import { cn } from 'cn'` 引入工具函数，映射到项目内实现。
+  // 必须写绝对路径：'~/lib/utils' 会被原样写进生成的 tsconfig（非相对路径），TS 5.9 报 TS5090，前端类型检查会被跳过
   alias: {
-    cn: '~/lib/utils'
+    cn: fileURLToPath(new URL('./app/lib/utils', import.meta.url))
   },
   app: {
     head: {

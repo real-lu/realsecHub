@@ -2,6 +2,8 @@
  * 接口门卫：/api/** 默认必须登录，只有公开清单里的放行。
  * 没有登录状态一律 401（含以后新增但未列入清单的接口）。
  */
+import { createError, defineEventHandler, getMethod, getRequestURL, getUserSession, setResponseHeader } from '#imports'
+import { isPublicApi } from '../utils/auth'
 export default defineEventHandler(async (event) => {
   const pathname = getRequestURL(event).pathname
   if (!pathname.startsWith('/api/')) return

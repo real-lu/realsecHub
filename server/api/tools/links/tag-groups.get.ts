@@ -1,3 +1,4 @@
+import { defineEventHandler } from 'h3'
 import { listGroupOrder, listGroups, listTagGroupOverrides } from '../../../tools/links/db'
 import { linkCategories } from '#shared/link-categories'
 

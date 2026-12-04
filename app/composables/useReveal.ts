@@ -2,6 +2,7 @@
  * 滚动渐显：观察容器内全部 .reveal 元素，进入视口时加 .reveal-in（一次性，离屏不回退）。
  * 元素在调用时刻快照，之后动态插入的节点不追新（列表场景在数据到达后再调用即可）。
  */
+import { type Ref, onMounted, onUnmounted } from 'vue'
 export function useReveal(root: Ref<HTMLElement | null>) {
   onMounted(() => {
     const els = root.value?.querySelectorAll<HTMLElement>('.reveal:not(.reveal-in)') ?? []

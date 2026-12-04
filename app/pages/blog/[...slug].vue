@@ -44,6 +44,9 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick, onMounted } from 'vue'
+import { createError, queryCollection, useAsyncData, useHead, useRoute } from '#imports'
+import { useArticleEnhance } from '~/composables/useArticleEnhance'
 import { docKind, type ImportedFull } from '~/utils/docs'
 
 const route = useRoute()

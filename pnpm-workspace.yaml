@@ -1,0 +1,5 @@
+# pnpm 项目级设置。overrides 必须放在这里：pnpm 12 起不再读 package.json 的 pnpm 字段
+# （服务器是 pnpm 12、本地是 pnpm 10，两边都认这个位置）。
+# 注意：本文件不随部署同步（服务器那份带自己的 allowBuilds），改了 overrides 要同步改服务器的。
+overrides:
+  ws: ^8.23.0

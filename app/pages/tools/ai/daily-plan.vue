@@ -34,6 +34,8 @@
 </template>
 
 <script setup lang="ts">
+import { watch } from 'vue'
+import { navigateTo, useHead, useRoute, useUserSession } from '#imports'
 useHead({ title: '每日计划' })
 import TodayPlan from '~/components/tools/daily-plan/TodayPlan.vue'
 import IdeasBox from '~/components/tools/daily-plan/IdeasBox.vue'
@@ -41,7 +43,8 @@ import HabitTracker from '~/components/tools/daily-plan/HabitTracker.vue'
 import TrackHistory from '~/components/tools/daily-plan/TrackHistory.vue'
 import DailyReview from '~/components/tools/daily-plan/DailyReview.vue'
 import GoalBoard from '~/components/tools/daily-plan/GoalBoard.vue'
-import type { TabKey } from '~/composables/useDailyPlan'
+import { type TabKey } from '~/composables/useDailyPlan'
+import { useDailyPlan } from '~/composables/useDailyPlan'
 
 const { tab, tabs } = useDailyPlan()
 

@@ -97,6 +97,10 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { queryCollection, useAsyncData } from '#imports'
+import { useReveal } from '~/composables/useReveal'
+import { siteRunDays } from '~/utils/site'
 import WorkShowcase from '~/components/home/WorkShowcase.vue'
 
 const pageRoot = ref<HTMLElement | null>(null)

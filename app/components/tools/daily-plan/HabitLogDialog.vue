@@ -59,6 +59,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref, watch } from 'vue'
 /**
  * 习惯打卡记录月历弹窗：翻页查看全部历史，点日期补卡 / 撤销误打。
  * 未来日期与习惯创建日之前不可点；翻页下界为创建月，上界为今天所在月。

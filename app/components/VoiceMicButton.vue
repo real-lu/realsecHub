@@ -28,6 +28,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useVoiceInput } from '~/composables/useVoiceInput'
 /**
  * 语音输入按钮（全站共享）：点击开始录音、再点结束并转写。
  * 三态：麦克风（空闲）→ 红点脉动 + 秒数（录音中）→ 转圈（转写中）。

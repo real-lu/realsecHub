@@ -1,4 +1,6 @@
 // 收录文档图片：从 SQLite BLOB 读出 PNG 返回（图片内容不变，缓存一年）
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, setResponseHeader } from 'h3'
 import { getAsset } from '../../../../tools/docs-import/db'
 
 export default defineEventHandler((event) => {

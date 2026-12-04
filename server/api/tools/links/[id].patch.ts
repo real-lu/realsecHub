@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { updateLink, type LinkPatch } from '../../../tools/links/db'
 
 /** 薄接口层：编辑收藏。 */

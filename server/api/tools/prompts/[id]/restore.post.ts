@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam } from 'h3'
 import { restorePrompt } from '../../../../tools/prompts/db'
 
 /** 薄接口层：恢复原格式（content 回最初粘贴原文，清空整理标记）。 */

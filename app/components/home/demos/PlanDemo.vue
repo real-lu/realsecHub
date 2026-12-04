@@ -21,7 +21,7 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, watch } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 import { Check, Sparkles } from '@lucide/vue'
 
 /** 每日计划橱窗演示：任务依次进场勾选划线 + 习惯热力条逐格点亮（滚动激活后循环播放）。 */

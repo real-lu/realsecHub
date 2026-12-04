@@ -1,4 +1,6 @@
 /** 薄接口层：习惯改名（时间词随新名称重新解析，自动换分区换位置）。 */
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { updateHabitName } from '../../../../tools/daily-plan/db'
 
 export default defineEventHandler(async (event) => {

@@ -1,4 +1,6 @@
 // 灵感润色：LLM 逐行改写为清晰简洁的一条条灵感（保持行数），结果回填输入框由用户确认
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { llmChat } from '../../../../lib/llm'
 
 const MAX_LINES = 20

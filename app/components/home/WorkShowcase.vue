@@ -26,6 +26,7 @@
 </template>
 
 <script setup lang="ts">
+import { TOOLS } from '~/utils/tools'
 import { markRaw, type Component } from 'vue'
 import WorkModule from './WorkModule.vue'
 import PlanDemo from './demos/PlanDemo.vue'

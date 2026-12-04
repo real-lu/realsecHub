@@ -3,6 +3,7 @@
  * 状态放在模块级：四个组件 + 页面壳共享同一份数据。
  * 类型与服务端 db.ts 保持同构（值不跨端导入，避免把 sqlite 打进前端包）。
  */
+import { onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 
 // --- 1. 类型（与服务端 db.ts 同构） ---

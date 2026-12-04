@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam } from 'h3'
 import { deletePrompt } from '../../../tools/prompts/db'
 
 /** 薄接口层：删除提示词。 */

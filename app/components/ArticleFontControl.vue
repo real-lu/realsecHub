@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+import { useArticleFont } from '~/composables/useArticleFont'
 /** 文章字号调节按钮：A-/A+ 五档缩放（85%~115%），点击百分比恢复默认；变量与持久化逻辑在 useArticleFont。 */
 const MIN = 0.85
 const MAX = 1.15

@@ -79,7 +79,9 @@
 </template>
 
 <script setup lang="ts">
-import type { DayStat, Task } from '~/composables/useDailyPlan'
+import { onMounted } from 'vue'
+import { type DayStat, type Task } from '~/composables/useDailyPlan'
+import { useDailyPlan } from '~/composables/useDailyPlan'
 
 const { todayDate, trackDate, trackTasks, trackLoading, stats, toggleTask, loadTrackTasks, postponeTask } =
   useDailyPlan()

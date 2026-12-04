@@ -1,4 +1,6 @@
 /** 薄接口层：新增习惯。 */
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { createHabit } from '../../../tools/daily-plan/db'
 
 export default defineEventHandler(async (event) => {

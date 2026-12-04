@@ -135,6 +135,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import { useHabits } from '~/composables/useHabits'
 /**
  * 习惯打卡：每天重复的小事点一下圆钮即打卡（当天可反悔再点取消）。
  * 名字含时间词的习惯自动按一天先后排前（钟点/晨午晚睡前），其余按添加序在后；

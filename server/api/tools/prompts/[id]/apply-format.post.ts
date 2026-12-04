@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { applyFormatted } from '../../../../tools/prompts/db'
 
 /** 薄接口层：应用 AI 整理版（content 换新；原文只在首次整理时留存）。 */

@@ -1,4 +1,6 @@
 /** 薄接口层：某习惯的全部打卡日期（升序），供月历弹窗渲染。 */
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam } from 'h3'
 import { getHabitLogDates } from '../../../../../tools/daily-plan/db'
 
 export default defineEventHandler((event) => {

@@ -117,6 +117,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useUserSession } from '#imports'
 import { computed, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { Check, ChevronDown, ChevronUp, Copy, History, Layers, Loader2, LogOut, Pencil, Plus, Sparkles, Trash2 } from '@lucide/vue'

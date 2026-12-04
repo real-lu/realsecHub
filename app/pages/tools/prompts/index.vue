@@ -256,6 +256,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useHead, useUserSession } from '#imports'
 useHead({ title: '知识卡片' })
 import { computed, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'

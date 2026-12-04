@@ -1,4 +1,5 @@
 // 按 slug 取收录文档并渲染为安全 HTML（markdown-it html:false，原始 HTML 一律转义，天然防 XSS）
+import { defineEventHandler, getQuery } from 'h3'
 import MarkdownIt from 'markdown-it'
 import { getDocBySlug } from '../../tools/docs-import/db'
 

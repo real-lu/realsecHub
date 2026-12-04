@@ -118,7 +118,9 @@
 </template>
 
 <script setup lang="ts">
-import type { Goal } from '~/composables/useDailyPlan'
+import { reactive, ref } from 'vue'
+import { type Goal } from '~/composables/useDailyPlan'
+import { useDailyPlan } from '~/composables/useDailyPlan'
 
 const {
   todayDate,

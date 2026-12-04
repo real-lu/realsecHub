@@ -70,6 +70,8 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
+import { useIdeas } from '~/composables/useIdeas'
 /**
  * 灵感速记：突然想到的思路和点子随手记（支持语音一句话多条），
  * 待处理列表可一键转今日待办 / 标记消化 / 删除；已处理折叠展示。

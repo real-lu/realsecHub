@@ -1,4 +1,5 @@
 // 当日一言：v1.hitokoto.cn 按日期缓存（一天一句），失败回落本地句库
+import { defineEventHandler } from 'h3'
 interface QuotePayload {
   text: string
   from: string

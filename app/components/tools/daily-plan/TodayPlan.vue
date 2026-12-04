@@ -177,8 +177,10 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import { Loader2 } from '@lucide/vue'
-import type { Task } from '~/composables/useDailyPlan'
+import { type Task } from '~/composables/useDailyPlan'
+import { useDailyPlan } from '~/composables/useDailyPlan'
 
 const {
   todayDate,

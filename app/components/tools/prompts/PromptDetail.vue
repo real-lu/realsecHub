@@ -91,6 +91,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useUserSession } from '#imports'
 import { computed, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
 import { Check, Clock, Copy, History, Loader2, Pencil, Sparkles, Trash2 } from '@lucide/vue'

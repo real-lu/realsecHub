@@ -4,6 +4,7 @@
  * 行属性是 snake_case，对外统一映射为 camelCase 对象。
  */
 
+import { createError } from '#imports'
 import Database from 'better-sqlite3'
 import { mkdirSync } from 'node:fs'
 import path from 'node:path'

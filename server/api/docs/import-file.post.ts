@@ -1,4 +1,6 @@
 // 上传文件收录（流式）：PDF 走结构化提取全套（分栏/代码块/图表渲染 + 翻译）
+import { createError } from '#imports'
+import { defineEventHandler, readMultipartFormData } from 'h3'
 import { importFromPdfFile } from '../../tools/docs-import/extract'
 import { finishImport, ndjsonStream } from '../../tools/docs-import/stream'
 

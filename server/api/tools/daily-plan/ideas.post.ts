@@ -1,4 +1,6 @@
 /** 薄接口层：新增一条灵感。 */
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { createIdea } from '../../../tools/daily-plan/db'
 
 export default defineEventHandler(async (event) => {

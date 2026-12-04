@@ -71,6 +71,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed, onMounted } from 'vue'
+import { useDailyPlan } from '~/composables/useDailyPlan'
 const {
   todayDate,
   tasks,

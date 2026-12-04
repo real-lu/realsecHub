@@ -3,6 +3,7 @@
  * 原文可回溯：originalContent 非空 = content 为整理版，restore 一键回退。
  */
 
+import { ref } from 'vue'
 import { toast } from 'vue-sonner'
 
 /** 卡片类型：提示词（可执行模板）/ 方法（经验、流程、步骤）/ 灵感（零散点子）。 */

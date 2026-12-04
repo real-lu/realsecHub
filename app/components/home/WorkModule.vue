@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { useScrollActive } from '~/composables/useScrollActive'
 import type { ToolMeta } from '~/utils/tools'
 

@@ -1,6 +1,6 @@
 /** 语音转文字薄接口：接收 WAV 录音，校验后转发智谱 ASR（server/lib/asr.ts），返回 { text }。 */
 
-import { readMultipartFormData, createError } from 'h3'
+import { createError, defineEventHandler, readMultipartFormData } from 'h3'
 import { asrTranscribe } from '../../lib/asr'
 
 /** 从 WAV 头读小端无符号 32 位整数（标准 44 字节头内的 byteRate/dataSize 等）。 */

@@ -8,6 +8,7 @@
  *  - ScriptProcessor 虽标记废弃但全浏览器可靠，且保留实时 PCM（V2 波形动画要用）
  */
 
+import { onScopeDispose, ref } from 'vue'
 interface VoiceInputOptions {
   /** 转写完成的文本回调（空文本不会触发）。 */
   onTranscript?: (text: string) => void

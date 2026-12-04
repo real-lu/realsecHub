@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { updateGroup } from '../../../../tools/prompts/db'
 
 /** 薄接口层：编辑集信息（名称/描述/标签）。 */

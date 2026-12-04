@@ -92,6 +92,8 @@
 </template>
 
 <script setup lang="ts">
+import { nextTick, onMounted, ref } from 'vue'
+import { navigateTo, useHead, useRoute, useUserSession } from '#imports'
 import MarkdownIt from 'markdown-it'
 import DOMPurify from 'dompurify'
 

@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { assertDateStr, createTasks, type TaskInput } from '../../../tools/daily-plan/db'
 
 /** 薄接口层：批量建任务（AI 生成结果 / 手动单条都走这里）。 */

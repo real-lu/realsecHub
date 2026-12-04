@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getQuery } from 'h3'
 import { listHistory } from '../../../tools/chef/agent'
 
 /**

@@ -2,6 +2,9 @@
  * 登录：单用户密码校验。密码来自环境变量 NUXT_ADMIN_PASSWORD，未配置时拒绝所有登录。
  * 密码常量时间比较；爆破防护（每 IP 10 分钟 5 次）由 nuxt-security 的限流负责。
  */
+import { createError, setUserSession, useRuntimeConfig } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
+import { safeEqual } from '../../utils/auth'
 export default defineEventHandler(async (event) => {
   const expected = useRuntimeConfig(event).adminPassword
   if (!expected) {

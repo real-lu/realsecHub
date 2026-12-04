@@ -66,6 +66,10 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import { navigateTo, useHead, useUserSession } from '#imports'
+import { siteRunDays } from '~/utils/site'
+import { TOOLS } from '~/utils/tools'
 // 登录状态：全站顶栏显示登录 / 登出入口
 const { loggedIn, clear: clearSession } = useUserSession()
 

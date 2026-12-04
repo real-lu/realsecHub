@@ -1,4 +1,6 @@
 /** 薄接口层：灵感状态流转（open ↔ done）。 */
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { updateIdeaStatus } from '../../../../tools/daily-plan/db'
 
 export default defineEventHandler(async (event) => {

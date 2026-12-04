@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, watch } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 import { Link, Sparkles } from '@lucide/vue'
 
 /** 导航收藏橱窗演示：粘贴网址一键收藏 → 收藏卡弹出 + AI 补全元信息标签逐个点亮（滚动激活后循环）。 */

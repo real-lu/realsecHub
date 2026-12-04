@@ -1,4 +1,7 @@
 // 网址一键收录（流式）：抓取 → 提正文 → 翻译 → 落库，全程 NDJSON 步骤流
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
+import { assertPublicUrl } from '../../utils/safe-url'
 import { githubRawToBlob, importFromUrl, normalizeUrl } from '../../tools/docs-import/extract'
 import { hasSourceUrl } from '../../tools/docs-import/db'
 import { finishImport, ndjsonStream } from '../../tools/docs-import/stream'

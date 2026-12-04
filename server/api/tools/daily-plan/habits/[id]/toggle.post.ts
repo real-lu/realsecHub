@@ -1,4 +1,6 @@
 /** 薄接口层：打卡 / 取消打卡切换。不传 date 打今天（默认），传 date 补卡或撤销历史误打。 */
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { assertDateStr, toggleHabitOn, toggleHabitToday } from '../../../../../tools/daily-plan/db'
 
 export default defineEventHandler(async (event) => {

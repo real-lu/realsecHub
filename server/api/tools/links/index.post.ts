@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, readBody } from 'h3'
 import { createLink, urlExists, type LinkInput } from '../../../tools/links/db'
 
 /** 薄接口层：新增收藏（字段以表单为准；analyze 端点负责 AI 预填）。 */

@@ -2,6 +2,7 @@
  * 文章字号调节：根元素 --fs 变量 + localStorage 持久化。
  * 模块级存活计数：路由切换时新页先挂载、旧页后卸载，卸载时若仍有其他文章页存活则不清除变量，避免字号丢失。
  */
+import { onMounted, onUnmounted, ref } from 'vue'
 let aliveCount = 0
 
 export function useArticleFont() {

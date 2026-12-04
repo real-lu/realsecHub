@@ -1,3 +1,5 @@
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam, readBody } from 'h3'
 import { updateGoal } from '../../../../tools/daily-plan/db'
 
 /** 薄接口层：改目标标题/截止日期。 */

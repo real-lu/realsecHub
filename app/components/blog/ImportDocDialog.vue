@@ -73,6 +73,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed, nextTick, ref } from 'vue'
+import { navigateTo } from '#imports'
 import { Loader2, Upload } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 

@@ -6,6 +6,7 @@
 // --- 1. 入参校验 ---
 
 // 发送消息的请求体
+import { createError } from '#imports'
 export interface ChefStreamBody {
   message: string
   imageUrl?: string

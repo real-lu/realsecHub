@@ -5,6 +5,7 @@
  * 防循环：sessionStorage 标记 + 刷新后若立即再失败（导航都成功不了）不再自动刷；
  * 一旦导航成功即清除标记，下次部署跨版本仍能自动恢复。
  */
+import { defineNuxtPlugin } from '#imports'
 export default defineNuxtPlugin((nuxtApp) => {
   const KEY = 'chunk-reload-attempted'
   const router = nuxtApp.$router as { onError: (cb: (e: Error) => void) => void; afterEach: (cb: () => void) => void }

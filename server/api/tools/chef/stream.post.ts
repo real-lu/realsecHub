@@ -1,3 +1,4 @@
+import { defineEventHandler, readBody, sendStream } from 'h3'
 import { validateStreamBody } from '../../../tools/chef'
 import { streamChefReply } from '../../../tools/chef/agent'
 

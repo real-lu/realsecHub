@@ -3,6 +3,7 @@
  * - 提取 h2/h3 生成 TOC（sticky 样式由页面承担，此处负责数据 + scrollspy）
  * - 给 pre 代码块注入头部（语言名 + Copy 按钮，对齐 yohaku-code）
  */
+import { onUnmounted, ref } from 'vue'
 export interface TocItem {
   id: string
   text: string

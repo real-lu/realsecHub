@@ -79,6 +79,8 @@
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from 'vue'
+import { queryCollection, useAsyncData, useHead, useUserSession } from '#imports'
 import { Globe, X } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import ImportDocDialog from '~/components/blog/ImportDocDialog.vue'

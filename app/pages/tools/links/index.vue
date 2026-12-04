@@ -374,6 +374,7 @@
 </template>
 
 <script lang="ts" setup>
+import { useHead, useUserSession } from '#imports'
 useHead({ title: '导航收藏' })
 /** 登录状态：访客只读（隐藏添加网址、分组管理与卡片上的编辑类按钮）。 */
 const { loggedIn } = useUserSession()

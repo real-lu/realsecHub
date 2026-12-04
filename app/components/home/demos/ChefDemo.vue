@@ -24,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { onUnmounted, watch } from 'vue'
+import { onUnmounted, ref, watch } from 'vue'
 import { Check, Sparkles } from '@lucide/vue'
 
 /** 私人厨师橱窗演示：食材弹入 → 视觉扫描线 → 菜谱卡与步骤依次进场（滚动激活后循环）。 */

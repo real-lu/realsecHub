@@ -18,6 +18,8 @@
 </template>
 
 <script setup lang="ts">
+import { useHead } from '#imports'
+import { TOOLS } from '~/utils/tools'
 useHead({ title: '工具箱' })
 /** 工具清单来自全站唯一数据源（与 header 下拉 / 页脚共用）。 */
 const tools = TOOLS

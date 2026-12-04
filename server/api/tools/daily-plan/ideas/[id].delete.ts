@@ -1,4 +1,6 @@
 /** 薄接口层：删除灵感。 */
+import { createError } from '#imports'
+import { defineEventHandler, getRouterParam } from 'h3'
 import { deleteIdea } from '../../../../tools/daily-plan/db'
 
 export default defineEventHandler((event) => {

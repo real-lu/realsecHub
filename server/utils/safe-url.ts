@@ -1,3 +1,4 @@
+import { createError } from '#imports'
 import { lookup as dnsLookup } from 'node:dns'
 import { lookup } from 'node:dns/promises'
 import type { LookupFunction } from 'node:net'

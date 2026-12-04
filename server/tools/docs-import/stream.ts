@@ -2,6 +2,7 @@
  * 收录类端点共用：NDJSON 步骤流封装。
  * 把「包 ReadableStream + send + 错误兜底 + done 收尾」的样板收拢，三个收录端点共用。
  */
+import { H3Event, sendStream, setResponseHeader } from 'h3'
 import type { ImportStep } from './extract'
 import { insertAssets, insertDoc } from './db'
 
