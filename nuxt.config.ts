@@ -6,8 +6,13 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   modules: ['nuxt-security', '@nuxt/content', 'shadcn-nuxt', 'nuxt-auth-utils'],
   runtimeConfig: {
-    // 登录状态保持 90 天
-    session: { maxAge: 60 * 60 * 24 * 90 },
+    session: {
+      // 登录状态保持 90 天
+      maxAge: 60 * 60 * 24 * 90,
+      // 登录 cookie 只走 HTTPS。纯 HTTP 过渡期（备案 / HTTPS 未就绪）用环境变量 NUXT_SESSION_COOKIE_SECURE=false 临时关闭。
+      // 这里必须显式声明这个键：Nuxt 的环境变量只能覆盖已存在的配置项
+      cookie: { secure: true }
+    },
     // 管理密码：环境变量 NUXT_ADMIN_PASSWORD 注入；未配置时拒绝所有登录
     adminPassword: ''
   },
