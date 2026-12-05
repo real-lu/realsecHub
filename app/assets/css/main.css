@@ -283,10 +283,10 @@ body::before {
 }
 .site-header nav a:hover {
   color: var(--bg);
-  background: color-mix(in srgb, var(--bg) 10%, transparent);
 }
-.site-header nav a.router-link-active { color: var(--bg); }
-/* 当前页：手绘波浪下划线（innei 实测结构，mask 上色） */
+.site-header nav a.router-link-active {
+  color: var(--bg);
+}
 .site-header nav a.router-link-active::after {
   content: "";
   display: block;

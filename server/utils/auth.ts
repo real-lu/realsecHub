@@ -10,6 +10,8 @@ import { createHash, timingSafeEqual } from 'node:crypto'
 /** 无需登录的接口（方法 + 路径精确匹配；逐个读过实现后确认）。 */
 const PUBLIC_API: { method: string; pattern: RegExp }[] = [
   { method: 'GET', pattern: /^\/api\/daily\/quote$/ }, // 首页一言
+  { method: 'GET', pattern: /^\/api\/github\/stats$/ }, // 首页 GitHub 公开 Star 汇总
+  { method: 'GET', pattern: /^\/api\/github\/contributions$/ }, // 首页 GitHub 贡献热力图
   { method: 'GET', pattern: /^\/api\/docs\/list$/ }, // 收录文章列表
   { method: 'GET', pattern: /^\/api\/docs\/by-slug$/ }, // 收录文章正文
   { method: 'GET', pattern: /^\/api\/docs\/assets\/[^/]+\/[^/]+$/ }, // 收录文章图片

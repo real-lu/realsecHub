@@ -7,19 +7,73 @@
         <div class="avatar-wrap">
           <img class="avatar" src="/avatar.jpg" alt="Real 的头像" width="112" height="112" />
         </div>
-        <!-- 标题说人（vivi 式身份轮播，三个等长短语不抖宽），副标题说这里放什么 -->
-        <h1 class="hero-title">
-          <span class="hero-name">Real</span>，一个
-          <Transition name="hero-swap" mode="out-in">
-            <span :key="identityIdx" class="hero-identity">{{ identities[identityIdx] }}</span>
-          </Transition>
-        </h1>
-        <p class="hero-sub">
-          把学到的方法、好用的提示词、冒出来的灵感，都放在这里。
-        </p>
-        <!-- 统计行（innei 实测：caption 档 + tabular-nums） -->
-        <div class="hero-stats">
-          {{ postCount ?? 0 }} 篇文章 · 已运行 {{ days }} 天
+        <!-- 简短开场：只保留名字和一句行动提醒 -->
+        <h1 class="hero-title">Hi, I'm <span class="hero-name">Real</span></h1>
+        <p class="hero-sub">记住：最好的学习方式就是动手实践！</p>
+
+        <!-- 身份标签：按参考稿做胶囊排 -->
+        <div class="hero-tags">
+          <span v-for="tag in profileTags" :key="tag" class="hero-tag">{{ tag }}</span>
+        </div>
+
+        <!-- 数据卡：文章数、Star 和 GitHub 身份 -->
+        <div class="hero-cards">
+          <NuxtLink class="hero-card" to="/blog">
+            <span class="card-icon"><BookOpen /></span>
+            <span class="card-body">
+              <strong>{{ postCount ?? 0 }}</strong>
+              <small>篇文章</small>
+            </span>
+          </NuxtLink>
+          <a
+            class="hero-card"
+            href="https://github.com/real-lu"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="card-icon"><Star /></span>
+            <span class="card-body">
+              <strong>{{ githubStars?.stars ?? 0 }}</strong>
+              <small>GitHub Star</small>
+            </span>
+          </a>
+          <a
+            class="hero-card"
+            href="https://github.com/real-lu"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </span>
+            <span class="card-body">
+              <strong>real-lu</strong>
+              <small>GitHub</small>
+            </span>
+          </a>
+        </div>
+
+        <!-- 快捷入口：不新增占位链接，只保留真实可达入口 -->
+        <div class="hero-actions">
+          <a
+            class="hero-action"
+            href="https://github.com/real-lu"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+          </a>
+          <button type="button" class="hero-action" aria-label="复制邮箱" @click="copyEmail()">
+            <Mail />
+          </button>
+          <NuxtLink class="hero-action" to="/blog" aria-label="文章">
+            <FileText />
+          </NuxtLink>
         </div>
         <!-- 时间进度：今年/今天两条胶囊进度条（挂载后计算避免水合不一致，每秒走动） -->
         <div v-if="timeReady" class="hero-time">
@@ -34,6 +88,9 @@
         </div>
       </div>
     </section>
+
+    <!-- GitHub：过去一年贡献热力图（数据来自服务端聚合接口） -->
+    <GithubHeatmap />
 
     <!-- 工具橱窗：编号叙事 + 演示舞台（滚动激活进场） -->
     <WorkShowcase />
@@ -100,8 +157,10 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { queryCollection, useAsyncData } from '#imports'
 import { useReveal } from '~/composables/useReveal'
-import { siteRunDays } from '~/utils/site'
 import WorkShowcase from '~/components/home/WorkShowcase.vue'
+import GithubHeatmap from '~/components/home/GithubHeatmap.vue'
+import { BookOpen, FileText, Mail, Star } from '@lucide/vue'
+import { toast } from 'vue-sonner'
 
 const pageRoot = ref<HTMLElement | null>(null)
 useReveal(pageRoot)
@@ -112,12 +171,23 @@ const { data: posts } = await useAsyncData('home-posts', () =>
 const { data: postCount } = await useAsyncData('home-count', () =>
   queryCollection('blog').count()
 )
-const days = siteRunDays()
+/** 首页身份标签与 GitHub 展示数据。 */
+const profileTags = ['前端开发', 'AI 应用', '开源贡献者']
+// GitHub Star 展示用户所有公开仓库的总和；接口内部做 10 分钟缓存。
+const { data: githubStars } = await useAsyncData('github-stats', () =>
+  $fetch<{ stars: number }>('/api/github/stats')
+)
+const contactEmail = 'noheui@163.com'
 
-/** 身份轮播词：三个等长短语轮换，避免切换时宽度抖动 */
-const identities = ['造工具的人', '攒经验的人', '写东西的人']
-const identityIdx = ref(0)
-let identityTimer: ReturnType<typeof setInterval> | null = null
+/** 复制邮箱到剪贴板，成功后提示。 */
+async function copyEmail() {
+  try {
+    await navigator.clipboard.writeText(contactEmail)
+    toast.success('已复制')
+  } catch {
+    toast.error('复制失败，请手动复制邮箱')
+  }
+}
 
 /** 当日一言：服务端按日期缓存，一天一句 */
 const { data: quote } = await useAsyncData('daily-quote', () =>
@@ -149,16 +219,9 @@ onMounted(() => {
   clock = setInterval(() => {
     now.value = new Date()
   }, 1000)
-  // 系统开了「减少动态效果」就不轮播
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    identityTimer = setInterval(() => {
-      identityIdx.value = (identityIdx.value + 1) % identities.length
-    }, 2800)
-  }
 })
 onUnmounted(() => {
   if (clock) clearInterval(clock)
-  if (identityTimer) clearInterval(identityTimer)
 })
 
 // innei 式相对时间
@@ -237,38 +300,132 @@ function ago(dateStr: string) {
 }
 /* 名字：accent + 霜光（innei 实测结构） */
 .hero-name {
-  font-family: var(--font-serif);
   color: var(--accent);
-  font-weight: 900;
-  letter-spacing: -0.035em;
-  text-shadow: 0 0 26px color-mix(in srgb, var(--accent) 45%, transparent);
 }
-/* 身份轮播词：inline-block 才能做位移过渡 */
-.hero-identity {
-  display: inline-block;
-}
-.hero-swap-enter-active,
-.hero-swap-leave-active {
-  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
-}
-.hero-swap-enter-from { opacity: 0; transform: translateY(6px); }
-.hero-swap-leave-to { opacity: 0; transform: translateY(-6px); }
-/* 副标题：tagline 化（innei 实测 caption/label 档 + 大字距） */
+/* 副标题：一句行动提醒 */
 .hero-sub {
   color: var(--n-6);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
-  letter-spacing: 0.18em;
-  margin: 18px 0 0;
-}
-/* 统计行 */
-.hero-stats {
-  margin-top: 14px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--n-6);
-  font-variant-numeric: tabular-nums;
+  font-weight: 600;
   letter-spacing: 0.04em;
+  margin: 16px 0 0;
+}
+
+/* 身份标签：参考稿的亮色胶囊 */
+.hero-tags {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.hero-tag {
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+/* 数据卡：三列自适应，移动端收成单列 */
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: min(860px, 100%);
+  margin: 34px auto 0;
+}
+.hero-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 78px;
+  padding: 16px 20px;
+  border: 1px solid color-mix(in srgb, var(--n-5) 28%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--n-2) 58%, transparent);
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.hero-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 42%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 72%, transparent);
+  transform: translateY(-2px);
+}
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  color: var(--accent);
+}
+.card-icon :deep(svg) {
+  width: 24px;
+  height: 24px;
+}
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.card-body strong {
+  color: var(--n-10);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-body small {
+  color: var(--n-6);
+  font-size: 13px;
+  line-height: 1;
+}
+
+/* 快捷入口：圆形玻璃按钮 */
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+.hero-action {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  color: var(--n-6);
+  border: 1px solid color-mix(in srgb, var(--n-5) 24%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--n-2) 52%, transparent);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.hero-action:hover {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+  background: color-mix(in srgb, var(--accent-soft) 68%, transparent);
+}
+.hero-action :deep(svg) {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 720px) {
+  .hero-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hero-tag {
+    padding: 6px 14px;
+    font-size: 13px;
+  }
 }
 /* 时间进度：mono caption + 2px 细条（宽度更新为数据跳变，不做过渡动画） */
 .hero-time {

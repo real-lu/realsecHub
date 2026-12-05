@@ -7,6 +7,7 @@
         <NuxtLink to="/" class="brand">Real</NuxtLink>
         <div class="header-right">
           <nav>
+            <NuxtLink to="/">首页</NuxtLink>
             <NuxtLink to="/blog">文章</NuxtLink>
             <div class="tools-menu">
               <NuxtLink to="/tools">工具</NuxtLink>
@@ -26,6 +27,7 @@
                 </NuxtLink>
               </div>
             </div>
+            <NuxtLink to="/about">关于</NuxtLink>
           </nav>
           <span class="header-hairline" aria-hidden="true" />
           <NuxtLink v-if="!loggedIn" to="/login" class="header-login">登录</NuxtLink>
