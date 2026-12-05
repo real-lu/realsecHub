@@ -155,7 +155,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
-import { queryCollection, useAsyncData } from '#imports'
+import { queryCollection, useLazyAsyncData } from '#imports'
 import { useReveal } from '~/composables/useReveal'
 import WorkShowcase from '~/components/home/WorkShowcase.vue'
 import GithubHeatmap from '~/components/home/GithubHeatmap.vue'
@@ -165,16 +165,16 @@ import { toast } from 'vue-sonner'
 const pageRoot = ref<HTMLElement | null>(null)
 useReveal(pageRoot)
 
-const { data: posts } = await useAsyncData('home-posts', () =>
+const { data: posts } = useLazyAsyncData('home-posts', () =>
   queryCollection('blog').order('date', 'DESC').limit(4).all()
 )
-const { data: postCount } = await useAsyncData('home-count', () =>
+const { data: postCount } = useLazyAsyncData('home-count', () =>
   queryCollection('blog').count()
 )
 /** 首页身份标签与 GitHub 展示数据。 */
 const profileTags = ['前端开发', 'AI 应用', '开源贡献者']
 // GitHub Star 展示用户所有公开仓库的总和；接口内部做 10 分钟缓存。
-const { data: githubStars } = await useAsyncData('github-stats', () =>
+const { data: githubStars } = useLazyAsyncData('github-stats', () =>
   $fetch<{ stars: number }>('/api/github/stats')
 )
 const contactEmail = 'noheui@163.com'
@@ -190,7 +190,7 @@ async function copyEmail() {
 }
 
 /** 当日一言：服务端按日期缓存，一天一句 */
-const { data: quote } = await useAsyncData('daily-quote', () =>
+const { data: quote } = useLazyAsyncData('daily-quote', () =>
   $fetch('/api/daily/quote')
 )
 
